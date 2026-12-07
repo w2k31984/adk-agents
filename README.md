@@ -2,6 +2,12 @@
 
 A comprehensive multi-agent support system built with the Google Agent Development Kit (ADK). This project leverages large language models (LLMs) to automatically route, diagnose, and resolve user support queries. When human intervention is required, the system automatically creates support tickets and routes them to the appropriate external system based on the issue category.
 
+## Guided tutorial (paso a paso)
+
+Sigue el codelab completo del proyecto aquí:
+
+**https://remarkable-blini-28964d.netlify.app/#step-1**
+
 ## Architecture
 
 The system utilizes a hierarchy of specialized agents to ensure accurate responses and clean separation of concerns:
