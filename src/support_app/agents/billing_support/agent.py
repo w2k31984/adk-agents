@@ -4,7 +4,7 @@ from google.adk.agents import LlmAgent
 from ...tools.create_ticket import create_ticket
 from ...models import get_resilient_model
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "ollama/qwen2.5-coder-3b-64k:latest"
 AGENT_NAME = "billing_support"
 AGENT_DESCRIPTION = (
     "Specialized billing and payments agent. "
@@ -39,6 +39,7 @@ billing_support_agent = LlmAgent(
     model=get_resilient_model(),
     description=AGENT_DESCRIPTION,
     instruction=AGENT_INSTRUCTION,
+    mode="chat",
     tools=[create_ticket],
 )
 

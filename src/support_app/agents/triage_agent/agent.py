@@ -6,7 +6,7 @@ from ..billing_support.agent import billing_support_agent
 from ...tools.create_ticket import create_ticket
 from ...models import get_resilient_model
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "ollama/qwen2.5-coder-3b-64k:latest"
 AGENT_NAME = "triage_agent"
 AGENT_DESCRIPTION = (
     "Triage agent for support. Receives user query "
@@ -21,10 +21,10 @@ Agentes disponibles:
 2. billing_support - Para temas de facturas, pagos, cobros, suscripciones, precios
 
 Palabras clave para identificar el agente correcto:
-- technical_support: error, bug, código, configuración, instalar, ejecutar, 
+- technical_support: error, bug, código, configuración, instalar, ejecutar,
   no funciona, problema técnico, aplicación, sitio web, login, acceso,
   rendimiento, lento, crash, exception
-- billing_support: factura, pagar, pago, cobros, suscripción, precio, 
+- billing_support: factura, pagar, pago, cobros, suscripción, precio,
   costo, dinero, facturación, reembolso, tarjeta, banco
 
 Instrucciones:
@@ -47,6 +47,7 @@ triage_agent = LlmAgent(
     model=get_resilient_model(),
     description=AGENT_DESCRIPTION,
     instruction=AGENT_INSTRUCTION,
+    mode="chat",
     sub_agents=[
         technical_support_agent,
         billing_support_agent,

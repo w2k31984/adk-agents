@@ -6,7 +6,7 @@ from ..tools.create_ticket import create_ticket
 from ..models import get_resilient_model
 
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "ollama/qwen2.5-coder-3b-64k:latest"
 ROOT_AGENT_NAME = "support_assistant"
 ROOT_AGENT_DESCRIPTION = (
     "Main support assistant that receives user queries "
@@ -30,12 +30,9 @@ root_agent = LlmAgent(
     model=get_resilient_model(),
     description=ROOT_AGENT_DESCRIPTION,
     instruction=ROOT_AGENT_INSTRUCTION,
+    mode="chat",
     sub_agents=[triage_agent],
     tools=[create_ticket],
 )
 
 agent = root_agent
-
-autorater_config = AutoraterConfig(
-    autorater_model="projects/adk-workshop-gdg/locations/us-central1/publishers/google/models/gemini-2.5-flash",
-)
